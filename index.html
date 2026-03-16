@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一般社団法人あかりな</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:      #7aab5a;
+    --green-dark: #5d8e42;
+    --green-light:#e8f3e0;
+    --green-pale: #f4f9f0;
+    --text:       #2e3d25;
+    --text-muted: #6b7a60;
+    --border:     #c9ddb8;
+    --white:      #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.8;
+    font-size: 15px;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--green-pale);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--green);
+    color: var(--white);
+    padding: 0.75rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn:hover { background: var(--green-dark); }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  section + section {
+    border-top: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    color: var(--text);
+  }
+
+  /* SERVICES */
+  .service-list {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .service-item {
+    background: var(--green-pale);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+  .service-num {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--green);
+    min-width: 2rem;
+    line-height: 1.6;
+  }
+  .service-item h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .service-item p {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.2rem 0.75rem;
+    border-radius: 99px;
+    margin-top: 0.5rem;
+  }
+
+  /* COMPANY */
+  .company-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .company-table tr {
+    border-bottom: 1px solid var(--border);
+  }
+  .company-table tr:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .company-table th {
+    width: 9rem;
+    padding: 0.9rem 1rem 0.9rem 0;
+    text-align: left;
+    font-weight: 500;
+    color: var(--text-muted);
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  .company-table td {
+    padding: 0.9rem 0;
+    color: var(--text);
+  }
+
+  /* MESSAGE */
+  .message-wrap {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .message-profile {
+    text-align: center;
+  }
+  .profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--green-light);
+    border: 3px solid var(--border);
+    margin: 0 auto 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--green);
+  }
+  .message-profile h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .message-profile p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  .message-body blockquote {
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.8;
+    color: var(--text);
+    border-left: 3px solid var(--green);
+    padding-left: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .message-body p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+  }
+  .career-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .career-tag {
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  /* CONTACT */
+  .contact-wrap {
+    max-width: 560px;
+  }
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+  }
+  label span { color: var(--green-dark); font-size: 0.75rem; margin-left: 0.4rem; }
+  input, select, textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.65rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--green);
+  }
+  textarea { resize: vertical; min-height: 130px; }
+  .btn-submit {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    padding: 0.8rem 2.5rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: var(--green-dark); }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-pale);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+  footer strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    section { padding: 3.5rem 1.25rem; }
+    .message-wrap { grid-template-columns: 1fr; gap: 2rem; }
+    .company-table th { width: 7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">一般社団法人 あかりな</a>
+  <ul class="nav-links">
+    <li><a href="#services">事業内容</a></li>
+    <li><a href="#company">会社概要</a></li>
+    <li><a href="#message">代表メッセージ</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>誰かの「困った」を<br>「良かった」に。</h1>
+  <p>住まいに悩むすべての人が、安心して暮らせる場所を見つけられるように。</p>
+  <a href="#contact" class="btn">お問い合わせ</a>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">Services</p>
+  <h2 class="section-title">事業内容</h2>
+  <div class="service-list">
+    <div class="service-item">
+      <span class="service-num">01</span>
+      <div>
+        <h3>見守りサービス</h3>
+        <p>配食弁当等の見守り、訪問看護等の介護サービス、高齢者施設の紹介、入居後の継続支援を提供します。</p>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-num">02</span>
+      <div>
+        <h3>入居時の事前契約</h3>
+        <p>残置物処理の事前事務契約、終身賃貸借契約、認定保証会社・後見人制度の利用等、法的解決策をご提案します。</p>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-num">03</span>
+      <div>
+        <h3>家主様向け支援</h3>
+        <p>受け入れを行っていただけるだけで助かる方がいます。満室サポートと入居後のケア、不動産仲介ならではのアプローチで全力サポートします。</p>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-num">04</span>
+      <div>
+        <h3>緊急連絡先代行</h3>
+        <p>契約時の緊急連絡先を代行。管理会社・保証会社・家主様への対応を承ります。</p>
+        <span class="badge">月額 ¥2,000（税込）</span>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-num">05</span>
+      <div>
+        <h3>仲介手数料・事務手数料</h3>
+        <p>各支援団体・支援者様からのご紹介案件は、仲介手数料・事務手数料がずっと0円です。</p>
+        <span class="badge">ずっと ¥0</span>
+      </div>
+    </div>
+    <div class="service-item">
+      <span class="service-num">06</span>
+      <div>
+        <h3>その他支援</h3>
+        <p>生活保護申請同行、自立支援援助ホーム・就労支援事業所・放課後等デイサービス等の立ち上げ支援。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY -->
+<section id="company">
+  <p class="section-label">Company</p>
+  <h2 class="section-title">会社概要</h2>
+  <table class="company-table">
+    <tr>
+      <th>法人名</th>
+      <td>一般社団法人あかりな</td>
+    </tr>
+    <tr>
+      <th>法人種別</th>
+      <td>非営利型一般社団法人</td>
+    </tr>
+    <tr>
+      <th>登録区分</th>
+      <td>居住支援団体</td>
+    </tr>
+    <tr>
+      <th>代表者</th>
+      <td>理事　小畑 優也（おばた ゆうや）</td>
+    </tr>
+    <tr>
+      <th>所在地</th>
+      <td>北海道札幌市南区</td>
+    </tr>
+    <tr>
+      <th>保有資格</th>
+      <td>司法書士 / 宅地建物取引士 / 認知症ケア指導管理士（初級）/ 賃貸不動産経営管理士</td>
+    </tr>
+  </table>
+</section>
+
+<!-- MESSAGE -->
+<section id="message">
+  <p class="section-label">Message</p>
+  <h2 class="section-title">代表メッセージ</h2>
+  <div class="message-wrap">
+    <div class="message-profile">
+      <div class="profile-avatar">🌿</div>
+      <h3>小畑 優也</h3>
+      <p>理事・代表</p>
+      <div class="career-tags">
+        <span class="career-tag">不動産業 14年</span>
+        <span class="career-tag">宅地建物取引士</span>
+        <span class="career-tag">司法書士</span>
+      </div>
+    </div>
+    <div class="message-body">
+      <blockquote>「私自身が不動産業者による利益偏重の姿勢に違和感を覚え、非営利型一般社団法人を設立しました。」</blockquote>
+      <p>札幌市南区出身。道内大手不動産会社にて約14年、賃貸仲介職に従事し、エリア11ヶ月連続1位・30歳で店長就任などの実績を積みました。</p>
+      <p style="margin-top:1rem;">私たちができることを精一杯ご協力し、支えあう関係を構築することで、札幌を代表する地域のまちづくりの担い手として社会貢献できるよう取り組んでまいります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">お問い合わせ</h2>
+  <div class="contact-wrap">
+    <form>
+      <div class="form-group">
+        <label>お名前<span>必須</span></label>
+        <input type="text" placeholder="例）山田 太郎">
+      </div>
+      <div class="form-group">
+        <label>メールアドレス<span>必須</span></label>
+        <input type="email" placeholder="example@email.com">
+      </div>
+      <div class="form-group">
+        <label>電話番号</label>
+        <input type="tel" placeholder="例）070-0000-0000">
+      </div>
+      <div class="form-group">
+        <label>お問い合わせ種別</label>
+        <select>
+          <option value="">選択してください</option>
+          <option>見守りサービスについて</option>
+          <option>入居支援について</option>
+          <option>家主様向け支援について</option>
+          <option>緊急連絡先代行について</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>お問い合わせ内容<span>必須</span></label>
+        <textarea placeholder="お気軽にご相談ください。"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">送信する</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>一般社団法人あかりな</strong>
+  北海道札幌市南区<br>
+  &copy; 2024 一般社団法人あかりな. All rights reserved.
+</footer>
+
+</body>
+</html>
